@@ -1,0 +1,42 @@
+
+# Build output
+Debug/
+Release/
+
+# Compiled object files
+*.o
+*.obj
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.lst
+
+# Dependency files
+*.d
+
+# STM32CubeIDE temporary files
+*.launch
+*.su
+*.cyclo
+*.html
+*.symbols
+
+# Eclipse workspace metadata
+.metadata/
+.settings/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backup files
+*~
+*.bak
+*.orig
+
+# Temporary files
+*.tmp
+*.temp
