@@ -38,9 +38,8 @@ void mavlink_transmit(mavlink_message_t &mavlink_msg_to_transmit) {
 		return;
 	}
 
-	uint16_t len = mavlink_msg_to_send_buffer(tx_buf, &mavlink_msg_to_transmit);
-
 	// transmit!
+	uint16_t len = mavlink_msg_to_send_buffer(tx_buf, &mavlink_msg_to_transmit);
 	mavlink_tx_busy = 1;
 	if (HAL_UART_Transmit_IT(&huart1, tx_buf, len) != HAL_OK) {
 	        mavlink_tx_busy = 0; // Reset if HAL failed to start
