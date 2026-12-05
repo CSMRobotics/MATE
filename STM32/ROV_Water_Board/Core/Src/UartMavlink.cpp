@@ -32,6 +32,29 @@ void mavlink_log(const std::string& log_msg, MAV_SEVERITY severity) {
 	}
 }
 
+void mavlink_transmit(mavlink_message_t &mavlink_msg_to_transmit) {
+	static uint8_t tx_buf[MAVLINK_MAX_PACKET_LEN];
+
+	// make sure transmit is not busy
+	if (mavlink_tx_busy || huart1.gState != HAL_UART_STATE_READY) {
+		return;
+	}
+
+	uint16_t len = mavlink_msg_to_send_buffer(tx_buf, &mavlink_msg_to_transmit);
+
+	// transmit!
+	mavlink_tx_busy = 1;
+	if (HAL_UART_Transmit_IT(&huart1, tx_buf, len) != HAL_OK) {
+	        mavlink_tx_busy = 0; // Reset if HAL failed to start
+	}
+}
+
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart) {
+	if(huart->Instance == USART1) {
+		mavlink_tx_busy = 0; // clear tx busy flag once finished with transmission
+	}
+}
+
 
 //********************************************************************************************
 // Receive

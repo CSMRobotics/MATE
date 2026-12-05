@@ -21,6 +21,8 @@ extern UART_HandleTypeDef huart2;
  */
 void mavlink_log(const std::string& log_msg, MAV_SEVERITY severity);
 
+void mavlink_transmit(mavlink_message_t &mavlink_msg_to_transmit);
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart);
 //********************************************************************************************
 // Receive
 extern volatile uint8_t sub_controls_received;
