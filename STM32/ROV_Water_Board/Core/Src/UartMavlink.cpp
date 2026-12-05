@@ -14,12 +14,10 @@ void mavlink_log(const std::string& log_msg, MAV_SEVERITY severity) {
 	// Make message
 	mavlink_message_t mavlink_log_msg;
 	static uint8_t mavlink_log_buffer[MAVLINK_MAX_PACKET_LEN];
-
 	mavlink_msg_statustext_pack(0, 0, &mavlink_log_msg, severity, log_msg.c_str(), 0, 0);
-	uint16_t len = mavlink_msg_to_send_buffer(mavlink_log_buffer, &mavlink_log_msg);
 
 	// Send message
-	HAL_StatusTypeDef result = HAL_UART_Transmit(&huart1, mavlink_log_buffer, len, 10);
+	mavlink_transmit(mavlink_log_msg);
 
 	if (result == HAL_TIMEOUT) {
 		char local_log_buf[100];
