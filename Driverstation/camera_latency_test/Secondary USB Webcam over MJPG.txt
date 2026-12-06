@@ -1,0 +1,39 @@
+Camera latency test
+Date:      2026-12-06 00:02:25
+Endpoint:  rtsp://192.168.0.42:8554/bottom
+Trials:    20
+Threshold: 30.0 (brightness rise, 0-255)
+Timeout:   5.0 s
+
+Trial  Latency
+    1      75.9 ms
+    2     110.2 ms
+    3     105.8 ms
+    4      74.2 ms
+    5      73.1 ms
+    6     107.4 ms
+    7     106.8 ms
+    8      72.2 ms
+    9      73.9 ms
+   10      75.0 ms
+   11     110.1 ms
+   12      74.0 ms
+   13      74.9 ms
+   14      73.6 ms
+   15      70.1 ms
+   16      75.2 ms
+   17      71.6 ms
+   18      72.6 ms
+   19      75.0 ms
+   20      73.5 ms
+
+Summary
+-------
+Trials run:  20 of 20
+Successful:  20
+Timeouts:    0
+Mean:        82.3 ms
+Median:      74.5 ms
+Std dev:     15.4 ms
+Min:         70.1 ms
+Max:         110.2 ms
