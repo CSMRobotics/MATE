@@ -9,6 +9,7 @@ extern "C"
 	#include "dshot.h"
 #endif
 
+void setup();
 
 int real_main();
 
