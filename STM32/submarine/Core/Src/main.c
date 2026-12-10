@@ -171,7 +171,7 @@ int main(void)
 
 	dshot_init(DSHOT600);
 
-
+	setup();
 
   /* USER CODE END 2 */
 

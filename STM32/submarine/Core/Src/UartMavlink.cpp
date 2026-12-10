@@ -1,6 +1,6 @@
 #include "UartMavlink.h"
 
-UART_HandleTypeDef& UART_HANDLE = huart4;
+UART_HandleTypeDef& UART_HANDLE = huart2;
 
 //********************************************************************************************
 // Transmit

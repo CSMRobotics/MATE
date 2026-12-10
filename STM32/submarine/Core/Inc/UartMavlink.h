@@ -7,7 +7,7 @@
 
 #include <string>
 
-#define UART_TYPE_DEF   UART4
+#define UART_TYPE_DEF   USART2
 extern UART_HandleTypeDef& UART_HANDLE;
 
 //********************************************************************************************
